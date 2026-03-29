@@ -13,12 +13,13 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class QuartzConfig {
 
-    private static final String VERSION_JOB_NAME = "VersionJob";
+    public static final String VERSION_JOB_NAME = "VersionJob";
+    public static final String GROUP_NAME = "VersionJobGroup";
 
     @Bean(name = "versionJobDetail")
     public JobDetail versionJobDetail() {
         return JobBuilder.newJob(VersionJob.class)
-                .withIdentity(VERSION_JOB_NAME)
+                .withIdentity(VERSION_JOB_NAME, GROUP_NAME)
                 .storeDurably()
                 .build();
     }
@@ -28,7 +29,7 @@ public class QuartzConfig {
                                      @Value("${version.job.cron:0 0/1 * * * ?}") String cronExpression) {
         return TriggerBuilder.newTrigger()
                 .forJob(versionJobDetail)
-                .withIdentity(VERSION_JOB_NAME + "Trigger")
+                .withIdentity(VERSION_JOB_NAME + "Trigger", GROUP_NAME)
                 .withSchedule(CronScheduleBuilder.cronSchedule(cronExpression))
                 .build();
     }
