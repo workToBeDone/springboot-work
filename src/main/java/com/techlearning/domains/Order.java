@@ -1,5 +1,7 @@
 package com.techlearning.domains;
 
+import com.fasterxml.jackson.annotation.JsonView;
+import com.techlearning.view.Views;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -13,9 +15,11 @@ public class Order {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @JsonView(value = {Views.OrderView.Default.class})
     private Long id;
 
     @Column(nullable = false)
+    @JsonView(value = {Views.OrderView.Public.class})
     private String description;
 
     public Long getId() {
